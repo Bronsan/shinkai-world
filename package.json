@@ -1,0 +1,16 @@
+{
+  "name": "skybound-fields",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "苍穹原野 — 新海诚风格二次元开放世界（单文件离线 HTML）",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "watch": "node tools/build.mjs --watch",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
