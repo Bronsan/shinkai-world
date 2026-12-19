@@ -290,45 +290,17 @@ export function buildProps(world) {
     stRot = rot; stY = sy;
     const pl = placer(staticGB, STATION.x, sy, STATION.z, rot);
     const gl = placer(glowGB, STATION.x, sy, STATION.z, rot);
-    const wall = C(0xe6dcc6), wallD = C(0xcfc4ac), roofC = C(0x37606e), roofD = C(0x2c4f5a), wood = C(0x8a6142), plat = C(0xb4ac9c), platD = C(0x9c9586);
-    const timber = C(0x6b4a34), trim = C(0xf2ecde), glass = C(0x8fb8de);
-    // 站台贴着轨道（轨道在本地 z≈-5.3），站房在站台的陆侧
-    const PZ = -10.3, BZ = -17.1;
-    const bp = placer(staticGB, pl.X(0, BZ), sy, pl.Z(0, BZ), rot);
-    const bg = placer(glowGB, pl.X(0, BZ), sy, pl.Z(0, BZ), rot);
+    const roofC = C(0x37606e), roofD = C(0x2c4f5a), wood = C(0x8a6142), plat = C(0xb4ac9c), platD = C(0x9c9586);
+    const timber = C(0x6b4a34), trim = C(0xf2ecde);
+    // 站台贴着轨道（轨道在本地 z≈-5.3）。车站不再建站房：只留站台、雨棚、长椅、站台灯与站牌
+    const PZ = -10.3;
     pl.box(0, 0.45, PZ, 50, 0.9, 5.4, platD, 0, plat);
     pl.box(0, 0.92, PZ + 2.3, 50, 0.04, 0.35, C(0xe8c24a));
-    pl.box(0, 0.92, PZ - 2.6, 50, 0.04, 0.12, C(0xf2ecde));
-    // 站房
-    bp.box(0, 2.4, 0, 15, 4.8, 7.4, wall, 0, wallD);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) bp.box(sx * 7.5, 2.4, sz * 3.7, 0.28, 4.8, 0.28, timber);
-    bp.box(0, 4.7, 3.72, 15.3, 0.22, 0.1, timber);
-    bp.box(0, 0.3, 3.72, 15.3, 0.22, 0.1, timber);
-    roofGable(staticGB, bp, 4.8, 15.4, 8.0, 2.6, roofC, wood, 0.7, 0.18, 7, trim);
-    bp.box(0, 1.5, 3.75, 2.2, 3.0, 0.12, timber);
-    bp.box(0, 1.45, 3.80, 1.8, 2.8, 0.12, C(0x7a5236));
-    bp.box(0, 3.2, 3.8, 3.6, 0.4, 0.16, wood);
-    for (const wx of [-4.6, 4.6]) {
-      bp.box(wx, 2.7, 3.73, 2.0, 1.7, 0.08, trim);
-      bp.box(wx, 2.7, 3.76, 1.76, 1.46, 0.08, glass);
-      bg.box(wx, 2.7, 3.81, 1.7, 1.4, 0.04, glowC);
-      bp.box(wx, 2.7, 3.84, 0.08, 1.46, 0.08, trim);
-      bp.box(wx, 2.7, 3.84, 1.76, 0.08, 0.08, trim);
-      bp.box(wx, 1.78, 3.84, 2.2, 0.1, 0.26, trim);
-    }
+    pl.box(0, 0.92, PZ - 2.6, 50, 0.04, 0.12, trim);
     // 站牌
     pl.box(-9.5, 2.2, PZ - 2.2, 0.14, 2.6, 0.14, wood);
-    pl.box(-9.5, 3.2, PZ - 2.2, 2.6, 0.7, 0.1, C(0xf2ecde));
-    pl.box(-9.5, 3.42, PZ - 2.2, 2.6, 0.1, 0.12, C(0x37606e));
-    // 钟楼小塔
-    {
-      const tp = placer(staticGB, bp.X(5.2, 0), sy, bp.Z(5.2, 0), rot);
-      tp.box(0, 6.2, 0, 2.6, 2.6, 2.6, wall, 0, wallD);
-      roofGable(staticGB, tp, 7.5, 2.8, 2.8, 1.4, roofD, wood, 0.35);
-      tp.box(0, 6.2, 1.33, 1.2, 1.2, 0.08, C(0xf5f2e8));
-      tp.box(0, 6.2, 1.38, 0.08, 0.7, 0.04, C(0x2e333a));
-      tp.box(0.16, 6.3, 1.38, 0.4, 0.08, 0.04, C(0x2e333a));
-    }
+    pl.box(-9.5, 3.2, PZ - 2.2, 2.6, 0.7, 0.1, trim);
+    pl.box(-9.5, 3.42, PZ - 2.2, 2.6, 0.1, 0.12, roofC);
     // 站台雨棚
     for (const px of [-17, -5, 7, 19]) {
       pl.cyl(px, 0.9, PZ - 0.5, 0.16, 0.14, 3.6, 6, wood, true);
@@ -349,8 +321,6 @@ export function buildProps(world) {
       gl.box(lx, 4.32, PZ + 2.1, 0.34, 0.36, 0.34, glowC);
     }
     platforms.push({ x: pl.X(0, PZ), z: pl.Z(0, PZ), hx: 25, hz: 2.7, rot, top: sy + 0.9 });
-    blockers.push({ x: bp.X(0, 0), z: bp.Z(0, 0), hx: 7.9, hz: 4.1, rot });
-    colliders.push({ x: bp.X(0, 0), z: bp.Z(0, 0), hx: 7.9, hz: 4.1, rot });
   }
 
   // ============ 铁道 ============

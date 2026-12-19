@@ -222,11 +222,11 @@ export async function buildWorld(renderer, onStatus = () => {}, onProgress = () 
   onStatus('正在铺设铁道与乡间小路…', 0.35);
   {
     const pA = lakeRingPoint(58.5, 1.108), pB = lakeRingPoint(60.5, 1.108);
-    const ang = Math.atan2(-(pB[1] - pA[1]), pB[0] - pA[0]);   // 与站房朝向一致：长轴沿轨道
+    const ang = Math.atan2(-(pB[1] - pA[1]), pB[0] - pA[0]);   // 与站台朝向一致：长轴沿轨道
     const sh = Math.max(3.0, sampleH(STATION.x, STATION.z));
     stamp(STATION.x, STATION.z, 36, 27, ang, sh, 0.6, { setField: 0 });
     {
-      // 只有站台与站房占地是裸土，其余台地照常长草
+      // 站台与站前空地是裸土，其余台地照常长草
       let ox = STATION.x - LAKE.center[0], oz = STATION.z - LAKE.center[1];
       const ol = Math.hypot(ox, oz); ox /= ol; oz /= ol;
       stamp(STATION.x + ox * 14.5, STATION.z + oz * 14.5, 30, 9.5, ang, sh, 0.35, { setField: 0, bare: true });

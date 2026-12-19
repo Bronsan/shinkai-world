@@ -30,7 +30,7 @@ export function buildPOIs(world) {
     if (s * toLake[0] + c * toLake[1] < 0) rot += Math.PI;
     s = Math.sin(rot); c = Math.cos(rot);
     const L2W = (lx, ly, lz) => [STATION.x + lx * c + lz * s, ly, STATION.z - lx * s + lz * c];
-    const cp = L2W(40, sy + 6.0, 6), lk = L2W(0, sy + 3.4, -13);
+    const cp = L2W(40, sy + 6.0, 6), lk = L2W(0, sy + 3.0, -10.3);
     const p = pose(cp[0], cp[1], cp[2], lk[0], lk[1], lk[2]);
     const sp = L2W(-14, sy + 0.9, -10.3);
     pois.push({

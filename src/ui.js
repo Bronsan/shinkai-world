@@ -520,7 +520,7 @@ export class UI {
     const ol = Math.hypot(ox, oz) || 1; ox /= ol; oz /= ol;
     const stW = 1 - Math.min(1, Math.abs(tr.s - tr.stationS) / 70);
     if (stW > 0) {
-      // 站房在轨道陆侧：靠近车站时机位改到湖侧斜前方，隔着列车正好看到站台与站房
+      // 站台在轨道陆侧：靠近车站时机位改到湖侧斜前方，隔着列车正好看到站台与雨棚
       let bx = Math.cos(tr.mesh.rotation.y) - ox * 0.6, bz = -Math.sin(tr.mesh.rotation.y) - oz * 0.6;
       const bl = Math.hypot(bx, bz) || 1;
       bx = ox + (bx / bl - ox) * stW; bz = oz + (bz / bl - oz) * stW;
